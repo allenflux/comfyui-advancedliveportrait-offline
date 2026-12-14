@@ -1,4 +1,4 @@
-# ComfyUI-AdvancedLivePortrait · 接线图册
+# AdvancedLivePortrait · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -17,17 +17,7 @@
 
 工作流标识 `AdvancedLivePortrait`　·　菜单 `AdvancedLivePortrait`
 
-```mermaid
-flowchart LR
-    N["Advanced Live Portrait (PHM)"]
-    A["retargeting_eyes · FLOAT<br/>retargeting_mouth · FLOAT<br/>crop_factor · FLOAT<br/>turn_on · BOOLEAN<br/>另有 3 项"] -->|必填| N
-    B["src_images · IMAGE<br/>motion_link · EDITOR_LINK<br/>driving_images · IMAGE"] -->|可选| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Advanced Live Portrait (PHM) · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -51,17 +41,7 @@ flowchart LR
 
 工作流标识 `ExpData`　·　菜单 `AdvancedLivePortrait`
 
-```mermaid
-flowchart LR
-    N["ExpData"]
-    A["code1 · INT<br/>value1 · FLOAT<br/>code2 · INT<br/>value2 · FLOAT<br/>另有 6 项"] -->|必填| N
-    B["add_exp · EXP_DATA"] -->|可选| N
-    N -->|输出| Z["exp · EXP_DATA"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ExpData · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -84,17 +64,7 @@ flowchart LR
 
 工作流标识 `ExpressionEditor`　·　菜单 `AdvancedLivePortrait`
 
-```mermaid
-flowchart LR
-    N["Expression Editor (PHM)"]
-    A["rotate_pitch · FLOAT<br/>rotate_yaw · FLOAT<br/>rotate_roll · FLOAT<br/>blink · FLOAT<br/>另有 12 项"] -->|必填| N
-    B["src_image · IMAGE<br/>motion_link · EDITOR_LINK<br/>sample_image · IMAGE<br/>add_exp · EXP_DATA"] -->|可选| N
-    N -->|输出| Z["image · IMAGE<br/>motion_link · EDITOR_LINK<br/>save_exp · EXP_DATA"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Expression Editor (PHM) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -130,15 +100,7 @@ flowchart LR
 
 工作流标识 `LoadExpData`　·　菜单 `AdvancedLivePortrait`
 
-```mermaid
-flowchart LR
-    N["Load Exp Data (PHM)"]
-    A["file_name · COMBO<br/>ratio · FLOAT"] -->|必填| N
-    N -->|输出| Z["exp · EXP_DATA"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Exp Data (PHM) · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -152,17 +114,7 @@ flowchart LR
 
 工作流标识 `PrintExpData:`　·　菜单 `AdvancedLivePortrait`
 
-```mermaid
-flowchart LR
-    N["PrintExpData"]
-    A["cut_noise · FLOAT"] -->|必填| N
-    B["exp · EXP_DATA"] -->|可选| N
-    N -->|输出| Z["exp · EXP_DATA"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PrintExpData: · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -178,17 +130,7 @@ flowchart LR
 
 工作流标识 `SaveExpData`　·　菜单 `AdvancedLivePortrait`
 
-```mermaid
-flowchart LR
-    N["Save Exp Data (PHM)"]
-    A["file_name · STRING"] -->|必填| N
-    B["save_exp · EXP_DATA"] -->|可选| N
-    N -->|输出| Z["file_name · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Save Exp Data (PHM) · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
