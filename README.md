@@ -1,49 +1,88 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="AdvancedLivePortrait · 微调肖像的头部姿态与面部表情"></h1>
+# AdvancedLivePortrait
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/140-expression-compose.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-编辑肖像的头部姿态与面部表情，并把调整结果保存为可复用的表情数据。制作系列镜头时，可载入同一份数据，再逐张微调。
+## 简介
 
-## 使用示例
+编辑肖像的头部姿态与面部表情，并把调整结果保存为可复用的表情数据。
 
-![载入正面肖像 → 调整头部转角 → 微调笑容和眼神 → 导出表情数据](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 独立调节头部俯仰、偏转和侧倾
+- 微调视线、眨眼、眉形与笑容
+- 保存并重用表情数据
+
+<a name="catalog"></a>
+
+[查看全部 6 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>调整肖像姿态并保存表情</summary>
+
+从一张正面肖像开始，先调整头部转角，再微调视线和笑容。将表情数据保存下来，制作后续镜头时可以直接载入并继续修改。
+
+相关节点　[Expression Editor (PHM)](docs-cn/ports-01.md#node-3) · [Save Exp Data (PHM)](docs-cn/ports-01.md#node-6)
+
+![调整肖像姿态并保存表情](docs-cn/art/workflow.svg)
+
+![Expression Editor (PHM) 接线图](docs-cn/art/node-003.svg)
+
+</details>
+
+<details>
+<summary>叠加两组表情参数</summary>
+
+用 `add_exp` 叠加两组表情，其中编号 `202` 的权重分别为 `4` 和 `-4`。
+
+示例节点　[ExpData](docs-cn/ports-01.md#node-2)
+
+![叠加两组表情参数](docs-cn/art/node-002.svg)
+
+</details>
+
+<details>
+<summary>用视频驱动人像并微调表情</summary>
+
+![用视频驱动人像并微调表情](sample/workflow_basic_screenshot.png)
+
+</details>
+
+<details>
+<summary>在指定帧切换表情</summary>
+
+![在指定帧切换表情](sample/workflow_advanced_screenshot.png)
+
+</details>
+
+## ComfyUI 工作流
+
+[叠加两组表情参数 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/140-expression-compose.json)
+
+预览文本应包含 `ExpressionSet`。
+
+[用视频驱动人像并微调表情 · JSON](sample/workflows/Bacis_Liveportrait_with_expression_editing.json) · [在指定帧切换表情 · JSON](sample/workflows/Advanced_Inserting_expressions_into_vid.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.3**　·　**6** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-advancedliveportrait-offline@1.0.3 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Advanced Live Portrait (PHM)**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Expression Editor (PHM)`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Advanced Live Portrait (PHM)](docs-cn/ports-01.md#node-1) | `AdvancedLivePortrait` | 7 / 3 | `IMAGE` |
-| [ExpData](docs-cn/ports-01.md#node-2) | `ExpData` | 10 / 1 | `EXP_DATA` |
-| [Expression Editor (PHM)](docs-cn/ports-01.md#node-3) | `ExpressionEditor` | 16 / 4 | `IMAGE` · `EDITOR_LINK` · `EXP_DATA` |
-| [Load Exp Data (PHM)](docs-cn/ports-01.md#node-4) | `LoadExpData` | 2 / 0 | `EXP_DATA` |
-| [PrintExpData:](docs-cn/ports-01.md#node-5) | `PrintExpData:` | 1 / 1 | `EXP_DATA` |
-| [Save Exp Data (PHM)](docs-cn/ports-01.md#node-6) | `SaveExpData` | 1 / 1 | `STRING` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
